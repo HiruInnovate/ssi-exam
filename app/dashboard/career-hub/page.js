@@ -11,7 +11,7 @@ export default function CareerHubPage() {
           <Rocket size={36} />
         </div>
         <h1 className="text-gradient">Career Launchpad</h1>
-        <p style={{ color: 'var(--border)', fontSize: '1.1rem' }}>
+        <p style={{ color: 'var(--muted)', fontSize: '1.1rem' }}>
           Welcome to the hub! Equip yourself with modern strategies to stand out in the GenZ professional landscape. 🎯
         </p>
       </div>

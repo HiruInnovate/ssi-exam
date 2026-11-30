@@ -52,6 +52,13 @@ export async function POST(req) {
       return new Response(JSON.stringify({ error: 'Orphaned submission data' }), { status: 400 });
     }
 
+    const courseDisplayName = (exam.batch === 'c-programming') ? 'C Programming' :
+      (exam.batch === 'java' || exam.batch === 'java-programming') ? 'Java Programming' :
+      (exam.batch === 'python') ? 'Python Programming' :
+      (exam.title || exam.batch);
+
+    const studentCleanName = (student.name || '').trim();
+
     if (sub.passed) {
       // Send Passed Email with Certificate
       // No longer reading from disk, generate buffer on-the-fly
@@ -60,7 +67,7 @@ export async function POST(req) {
         const dateString = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getFullYear())}`;
         
         const certBuffer = await generateCertificateBuffer({
-          studentName: student.name,
+          studentName: studentCleanName,
           certId: sub.certId,
           dateString,
           batchName: exam.batch
@@ -70,11 +77,11 @@ export async function POST(req) {
           from: settings.smtp.from,
           to: student.email,
           cc: 'hirugoswami2015@gmail.com',
-          subject: `Your Course Certificate: ${exam.batch} - Study Smart Innovations`,
+          subject: `Your Course Certificate: ${courseDisplayName} - Study Smart Innovations`,
           html: `
             <div style="font-family: Arial, sans-serif; color: #333; line-height: 1.6; max-width: 600px;">
-              <h2 style="color: #0f172a;">Congratulations, ${student.name}! 🎉</h2>
-              <p>We are thrilled to inform you that you have successfully passed the <strong>${exam.batch}</strong> examination with an outstanding score of <strong>${sub.score}%</strong>.</p>
+              <h2 style="color: #0f172a;">Congratulations, ${studentCleanName}! 🎉</h2>
+              <p>We are thrilled to inform you that you have successfully passed the <strong>${courseDisplayName}</strong> examination with an outstanding score of <strong>${sub.score}%</strong>.</p>
               <p>Your hard work and dedication have truly paid off. Please find your official Certificate of Completion safely attached to this email.</p>
               <p>We wish you the absolute best in your future endeavors and hope to see you thriving in your career!</p>
               <br/>
@@ -84,7 +91,7 @@ export async function POST(req) {
           `,
           attachments: [
             {
-               filename: `SSI_${exam.batch.replace(/\s+/g, '_')}_Certificate.png`,
+               filename: `SSI_${courseDisplayName.replace(/\s+/g, '_')}_Certificate.png`,
                content: certBuffer
             }
           ]
@@ -102,9 +109,9 @@ export async function POST(req) {
                certId: sub.certId,
                studentId: student._id,
                studentEmail: student.email,
-               name: student.name,
+               name: studentCleanName,
                examId: exam._id,
-               course: exam.batch,
+               course: courseDisplayName,
                issuedAt: new Date()
             });
           }
@@ -120,11 +127,11 @@ export async function POST(req) {
             from: settings.smtp.from,
             to: student.email,
             cc: 'hirugoswami2015@gmail.com',
-            subject: `Examination Results: ${exam.batch} - Study Smart Innovations`,
+            subject: `Examination Results: ${courseDisplayName} - Study Smart Innovations`,
             html: `
               <div style="font-family: Arial, sans-serif; color: #333; line-height: 1.6; max-width: 600px;">
-                <h2 style="color: #0f172a;">Hello ${student.name},</h2>
-                <p>Thank you for participating in the <strong>${exam.batch}</strong> examination. Your final score for this attempt is <strong>${sub.score}%</strong>.</p>
+                <h2 style="color: #0f172a;">Hello ${studentCleanName},</h2>
+                <p>Thank you for participating in the <strong>${courseDisplayName}</strong> examination. Your final score for this attempt is <strong>${sub.score}%</strong>.</p>
                 <p>Unfortunately, this score currently falls short of the minimum passing criteria required for certification.</p>
                 <p>Please do not be discouraged! We encourage you to thoroughly review the course material and practice exercises. You may attempt the exam again directly from your student dashboard if you have remaining attempts.</p>
                 <br/>

@@ -8,6 +8,7 @@ import { useModal } from '@/lib/contexts/ModalContext';
 export default function ExamsPage() {
   const [exams, setExams] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [busyId, setBusyId] = useState(null); // row whose action is in flight
   const [error, setError] = useState('');
   const { showAlert, showConfirm } = useModal();
 
@@ -38,6 +39,7 @@ export default function ExamsPage() {
     
     if (!confirmed) return;
 
+    setBusyId(id);
     try {
       const res = await fetch(`/api/admin/exams/${id}`, { method: 'DELETE' });
       if (!res.ok) {
@@ -50,6 +52,8 @@ export default function ExamsPage() {
       showAlert('Deleted', 'The exam configuration has been successfully removed.', 'SUCCESS');
     } catch (err) {
       showAlert('Error', err.message, 'DANGER');
+    } finally {
+      setBusyId(null);
     }
   };
 
@@ -60,7 +64,7 @@ export default function ExamsPage() {
       <div className="admin-header">
         <div>
           <h1 className="text-gradient">Exam Management</h1>
-          <p className="hidden-mobile" style={{ color: 'var(--border)' }}>Create and configure exams for various batches.</p>
+          <p className="hidden-mobile" style={{ color: 'var(--muted)' }}>Create and configure exams for various batches.</p>
         </div>
         <Link href="/admin/exams/new" className="btn btn-primary" style={{ whiteSpace: 'nowrap' }}>
           <Plus size={18} />
@@ -88,7 +92,7 @@ export default function ExamsPage() {
           <tbody>
             {exams.length === 0 ? (
               <tr>
-                <td colSpan="5" style={{ padding: '2rem', textAlign: 'center', color: 'var(--border)' }}>
+                <td colSpan="5" style={{ padding: '2rem', textAlign: 'center', color: 'var(--muted)' }}>
                   No exams configured yet. Click 'Create Exam' to begin.
                 </td>
               </tr>
@@ -118,6 +122,7 @@ export default function ExamsPage() {
                       </Link>
                       <button 
                         onClick={() => handleDelete(exam._id)}
+                        disabled={busyId === exam._id}
                         className="btn btn-danger" 
                         style={{ padding: '0.4rem 0.8rem', minWidth: '80px', fontSize: '0.8rem', background: 'rgba(239, 68, 68, 0.1)', color: 'var(--danger)', border: '1px solid rgba(239, 68, 68, 0.2)' }}
                         title="Delete Exam"

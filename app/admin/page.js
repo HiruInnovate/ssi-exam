@@ -6,9 +6,12 @@ export default async function AdminDashboardOverview() {
   const client = await clientPromise;
   const db = client.db(process.env.MONGODB_DB_NAME || 'ssi_portal');
 
-  const studentsCount = await db.collection('students').countDocuments();
-  const examsCount = await db.collection('exams').countDocuments();
-  const submissionsCount = await db.collection('submissions').countDocuments();
+  // Independent counts: run in parallel instead of three sequential round-trips
+  const [studentsCount, examsCount, submissionsCount] = await Promise.all([
+    db.collection('students').countDocuments(),
+    db.collection('exams').countDocuments(),
+    db.collection('submissions').countDocuments(),
+  ]);
   
   // Example dummy data for stats
   const stats = [
@@ -21,7 +24,7 @@ export default async function AdminDashboardOverview() {
   return (
     <div>
       <h1 className="text-gradient">Dashboard Overview</h1>
-      <p style={{ color: 'var(--border)', marginBottom: '2rem' }}>Welcome to the Study Smart Innovations Admin Portal.</p>
+      <p style={{ color: 'var(--muted)', marginBottom: '2rem' }}>Welcome to the Study Smart Innovations Admin Portal.</p>
       
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem' }}>
         {stats.map((stat, i) => {
@@ -33,7 +36,7 @@ export default async function AdminDashboardOverview() {
               </div>
               <div>
                 <h3 style={{ fontSize: '1.75rem', margin: 0, lineHeight: 1 }}>{stat.value}</h3>
-                <p style={{ color: 'var(--border)', fontSize: '0.875rem' }}>{stat.label}</p>
+                <p style={{ color: 'var(--muted)', fontSize: '0.875rem' }}>{stat.label}</p>
               </div>
             </div>
           );

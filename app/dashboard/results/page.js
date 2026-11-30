@@ -17,10 +17,10 @@ export default async function ResultsHistoryPage() {
   return (
     <div>
       <h1 className="text-gradient">Results & Certificates</h1>
-      <p style={{ color: 'var(--border)', marginBottom: '2rem' }}>View your past examination scores and download certificates.</p>
+      <p style={{ color: 'var(--muted)', marginBottom: '2rem' }}>View your past examination scores and download certificates.</p>
 
       {submissions.length === 0 ? (
-        <div className="glass-panel" style={{ padding: '2rem', textAlign: 'center', color: 'var(--border)' }}>
+        <div className="glass-panel" style={{ padding: '2rem', textAlign: 'center', color: 'var(--muted)' }}>
           You haven't submitted any exams yet.
         </div>
       ) : (
@@ -59,7 +59,7 @@ export default async function ResultsHistoryPage() {
                          <ShareButtons examTitle={sub.examTitle} certificateUrl={sub.certificateUrl} />
                        </div>
                      ) : (
-                       <span style={{ color: 'var(--border)' }}>N/A</span>
+                       <span style={{ color: 'var(--muted)' }}>N/A</span>
                      )}
                   </td>
                 </tr>

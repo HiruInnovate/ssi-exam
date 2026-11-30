@@ -46,7 +46,7 @@ export default async function AdminSubmissionsPage() {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-gradient">Manual Evaluations</h1>
-          <p style={{ color: 'var(--border)' }}>Evaluate pending submissions and issue certificates.</p>
+          <p style={{ color: 'var(--muted)' }}>Evaluate pending submissions and issue certificates.</p>
         </div>
       </div>
       

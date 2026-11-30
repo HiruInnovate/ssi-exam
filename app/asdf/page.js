@@ -35,7 +35,6 @@ export default function AdminHiddenLoginPage() {
       router.push(data.redirect);
     } catch (err) {
       setError(err.message);
-    } finally {
       setLoading(false);
     }
   };

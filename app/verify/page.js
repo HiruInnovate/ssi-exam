@@ -65,7 +65,7 @@ export default function VerificationPortal() {
          </div>
          
          <h1 className="text-center text-gradient mb-2" style={{ fontSize: '2rem' }}>Certificate Verification</h1>
-         <p className="text-center mb-8" style={{ color: 'var(--border)' }}>Verify the authenticity of Study Smart Innovations credentials.</p>
+         <p className="text-center mb-8" style={{ color: 'var(--muted)' }}>Verify the authenticity of Study Smart Innovations credentials.</p>
 
          <form onSubmit={handleVerify} className="flex flex-col gap-4">
            <div>
@@ -111,7 +111,7 @@ export default function VerificationPortal() {
                   <p><strong>Name:</strong> {result.data.name}</p>
                   <p><strong>Course:</strong> {result.data.course}</p>
                   <p><strong>Issue Date:</strong> {new Date(result.data.issuedAt).toLocaleDateString()}</p>
-                  <p style={{ marginTop: '1rem', fontSize: '0.8rem', color: 'var(--border)' }}>This certificate is an official document issued by Study Smart Innovations.</p>
+                  <p style={{ marginTop: '1rem', fontSize: '0.8rem', color: 'var(--muted)' }}>This certificate is an official document issued by Study Smart Innovations.</p>
                 </div>
               ) : (
                 <div style={{ textAlign: 'center' }}>

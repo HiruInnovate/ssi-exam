@@ -32,7 +32,7 @@ export default function StudentCoursesPage() {
         <h1 className="text-gradient flex items-center gap-2">
           <Rocket className="text-primary" /> Maximize Your Potential
         </h1>
-        <p style={{ color: 'var(--border)' }}>Explore our premier online courses and upgrade your skills today.</p>
+        <p style={{ color: 'var(--muted)' }}>Explore our premier online courses and upgrade your skills today.</p>
       </div>
 
       {error && (
@@ -43,8 +43,8 @@ export default function StudentCoursesPage() {
 
       {courses.length === 0 ? (
         <div className="glass-panel" style={{ padding: '3rem', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-          <Sparkles size={40} style={{ color: 'var(--border)', opacity: 0.5 }} />
-          <h3 style={{ color: 'var(--border)' }}>Check back later!</h3>
+          <Sparkles size={40} style={{ color: 'var(--muted)', opacity: 0.5 }} />
+          <h3 style={{ color: 'var(--muted)' }}>Check back later!</h3>
           <p style={{ opacity: 0.7 }}>We are preparing some amazing new courses for you.</p>
         </div>
       ) : (
@@ -72,7 +72,7 @@ export default function StudentCoursesPage() {
               <h2 className="mb-3" style={{ fontSize: '1.4rem', fontWeight: 'bold' }}>{course.title}</h2>
               
               {course.description && (
-                <p style={{ color: 'var(--border)', lineHeight: 1.6, flex: 1, marginBottom: '2rem', fontSize: '0.95rem' }}>
+                <p style={{ color: 'var(--muted)', lineHeight: 1.6, flex: 1, marginBottom: '2rem', fontSize: '0.95rem' }}>
                   {course.description}
                 </p>
               )}

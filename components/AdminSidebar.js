@@ -1,17 +1,26 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Users, BookOpen, BarChart3, Settings, LogOut, CheckCircle, LifeBuoy, Star, Library, Bell, Mail } from 'lucide-react';
+import { Users, BookOpen, BarChart3, Settings, LogOut, Loader2, CheckCircle, LifeBuoy, Star, Library, Bell, Mail } from 'lucide-react';
 import Image from 'next/image';
 
 export default function AdminSidebar() {
   const pathname = usePathname();
   const router = useRouter();
 
+  const [loggingOut, setLoggingOut] = useState(false);
+
   const handleLogout = async () => {
-    await fetch('/api/auth/logout', { method: 'POST' });
-    router.push('/');
+    setLoggingOut(true);
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      router.push('/');
+    } catch (err) {
+      setLoggingOut(false);
+      throw err;
+    }
   };
 
   const navItems = [
@@ -55,11 +64,12 @@ export default function AdminSidebar() {
       <div style={{ marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid var(--border)' }}>
         <button 
           onClick={handleLogout}
+          disabled={loggingOut}
           className="sidebar-link"
           style={{ width: '100%', background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--danger)' }}
         >
-          <LogOut size={20} />
-          <span>Logout</span>
+          {loggingOut ? <Loader2 size={20} className="animate-spin" /> : <LogOut size={20} />}
+          <span>{loggingOut ? 'Logging out...' : 'Logout'}</span>
         </button>
       </div>
     </aside>

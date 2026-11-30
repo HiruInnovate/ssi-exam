@@ -83,13 +83,13 @@ export default function FeedbacksDashboard() {
         >
           {courses.map(c => <option key={c} value={c}>{c}</option>)}
         </select>
-        <span style={{ marginLeft: 'auto', color: 'var(--border)', fontSize: '0.9rem' }}>
+        <span style={{ marginLeft: 'auto', color: 'var(--muted)', fontSize: '0.9rem' }}>
           Total Responses: {filteredFeedbacks.length}
         </span>
       </div>
 
       {filteredFeedbacks.length === 0 ? (
-        <div className="glass-panel" style={{ padding: '3rem', textAlign: 'center', color: 'var(--border)' }}>
+        <div className="glass-panel" style={{ padding: '3rem', textAlign: 'center', color: 'var(--muted)' }}>
           No feedback data available for the selected course.
         </div>
       ) : (
@@ -132,7 +132,7 @@ export default function FeedbacksDashboard() {
             <h3 className="mb-4">Detailed Written Suggestions</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               {filteredFeedbacks.filter(f => f.suggestions && f.suggestions.trim().length > 0).length === 0 ? (
-                <p style={{ color: 'var(--border)', fontStyle: 'italic' }}>No written suggestions provided for this segment.</p>
+                <p style={{ color: 'var(--muted)', fontStyle: 'italic' }}>No written suggestions provided for this segment.</p>
               ) : (
                 filteredFeedbacks.map(f => {
                   if (!f.suggestions || !f.suggestions.trim()) return null;
@@ -140,7 +140,7 @@ export default function FeedbacksDashboard() {
                     <div key={f._id} style={{ background: 'rgba(255,255,255,0.02)', padding: '1.5rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.8rem' }}>
                         <strong style={{ color: 'var(--primary)' }}>{f.studentName || 'Anonymous Student'}</strong>
-                        <span style={{ fontSize: '0.8rem', color: 'var(--border)' }}>{new Date(f.createdAt).toLocaleDateString()} • Course: {f.course || 'Unknown'}</span>
+                        <span style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>{new Date(f.createdAt).toLocaleDateString()} • Course: {f.course || 'Unknown'}</span>
                       </div>
                       <p style={{ margin: 0, fontSize: '0.95rem', lineHeight: 1.5, color: '#d1d5db' }}>"{f.suggestions}"</p>
                     </div>

@@ -51,7 +51,7 @@ export default function ChangePasswordPage() {
             <KeyRound size={32} />
           </div>
           <h2 className="text-gradient">Secure Your Account</h2>
-          <p style={{ color: 'var(--border)', fontSize: '0.9rem', marginTop: '0.5rem' }}>
+          <p style={{ color: 'var(--muted)', fontSize: '0.9rem', marginTop: '0.5rem' }}>
             For your security, please update your temporary password before proceeding to the dashboard.
           </p>
         </div>

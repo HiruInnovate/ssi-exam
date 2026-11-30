@@ -7,6 +7,7 @@ import { useModal } from '@/lib/contexts/ModalContext';
 export default function CoursesPage() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [busyId, setBusyId] = useState(null); // row whose action is in flight
   const [error, setError] = useState('');
   const [isAdding, setIsAdding] = useState(false);
   const [editingCourse, setEditingCourse] = useState(null);
@@ -35,6 +36,7 @@ export default function CoursesPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setBusyId('form');
     try {
       const isEdit = !!editingCourse;
       const url = isEdit ? `/api/admin/courses/${editingCourse._id}` : '/api/admin/courses';
@@ -56,6 +58,8 @@ export default function CoursesPage() {
       fetchCourses();
     } catch (err) {
       showAlert('Error', err.message, 'DANGER');
+    } finally {
+      setBusyId(null);
     }
   };
 
@@ -67,6 +71,7 @@ export default function CoursesPage() {
     );
     if (!confirmed) return;
 
+    setBusyId(id);
     try {
       const res = await fetch(`/api/admin/courses/${id}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Failed to delete course');
@@ -74,6 +79,8 @@ export default function CoursesPage() {
       showAlert('Success', 'Course has been removed successfully.', 'SUCCESS');
     } catch (err) {
       showAlert('Error', err.message, 'DANGER');
+    } finally {
+      setBusyId(null);
     }
   };
 
@@ -90,7 +97,7 @@ export default function CoursesPage() {
       <div className="admin-header">
         <div>
           <h1 className="text-gradient">Other Courses</h1>
-          <p className="hidden-mobile" style={{ color: 'var(--border)' }}>Manage cross-selling courses and external payment links.</p>
+          <p className="hidden-mobile" style={{ color: 'var(--muted)' }}>Manage cross-selling courses and external payment links.</p>
         </div>
         {!isAdding && (
           <button onClick={() => { setIsAdding(true); setEditingCourse(null); setFormData({ title: '', description: '', razorpayLink: '' }); }} className="btn btn-primary" style={{ whiteSpace: 'nowrap' }}>
@@ -137,7 +144,7 @@ export default function CoursesPage() {
               />
             </div>
             <div className="flex gap-4 mt-4">
-              <button type="submit" className="btn btn-primary">Save Course</button>
+              <button type="submit" className="btn btn-primary" disabled={busyId === 'form'}>{busyId === 'form' ? 'Saving...' : 'Save Course'}</button>
               <button type="button" onClick={() => { setIsAdding(false); setEditingCourse(null); setFormData({ title: '', description: '', razorpayLink: '' }); }} className="btn btn-secondary">Cancel</button>
             </div>
           </form>
@@ -156,7 +163,7 @@ export default function CoursesPage() {
           <tbody>
             {courses.length === 0 ? (
               <tr>
-                <td colSpan="3" style={{ padding: '2rem', textAlign: 'center', color: 'var(--border)' }}>
+                <td colSpan="3" style={{ padding: '2rem', textAlign: 'center', color: 'var(--muted)' }}>
                   No courses found. Add a course to start cross-selling.
                 </td>
               </tr>
@@ -181,6 +188,7 @@ export default function CoursesPage() {
                       </button>
                       <button 
                         onClick={() => handleDelete(course._id)}
+                        disabled={busyId === course._id}
                         className="btn btn-danger" 
                         style={{ padding: '0.4rem', background: 'rgba(239, 68, 68, 0.1)', color: 'var(--danger)', border: '1px solid rgba(239, 68, 68, 0.2)' }}
                       >

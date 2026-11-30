@@ -85,7 +85,7 @@ export default function SubmissionsTable({ initialSubmissions }) {
         <tbody>
           {submissions.length === 0 ? (
             <tr>
-              <td colSpan="6" style={{ padding: '2rem', textAlign: 'center', color: 'var(--border)' }}>
+              <td colSpan="6" style={{ padding: '2rem', textAlign: 'center', color: 'var(--muted)' }}>
                 No submissions found.
               </td>
             </tr>
@@ -98,7 +98,7 @@ export default function SubmissionsTable({ initialSubmissions }) {
                 <tr key={sub._id} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                   <td style={{ padding: '1rem' }}>
                      <div>{sub.studentName}</div>
-                     <div style={{ fontSize: '0.8rem', color: 'var(--border)' }}>{sub.studentEmail}</div>
+                     <div style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>{sub.studentEmail}</div>
                   </td>
                   <td style={{ padding: '1rem' }}>{sub.examTitle}</td>
                   <td style={{ padding: '1rem' }}>

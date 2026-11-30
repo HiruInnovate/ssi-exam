@@ -124,7 +124,7 @@ export default function ActivityLog() {
         <div>
           <h3 className="mb-2">Recent Activity & Audit Trail</h3>
           <div className="flex items-center gap-4">
-             <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', cursor: 'pointer', color: 'var(--border)' }}>
+             <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', cursor: 'pointer', color: 'var(--muted)' }}>
                <input 
                  type="checkbox" 
                  style={{ width: 'auto' }} 
@@ -223,7 +223,7 @@ export default function ActivityLog() {
           >
             <ChevronLeft size={18} />
           </button>
-          <span style={{ fontSize: '0.9rem', color: 'var(--border)' }}>
+          <span style={{ fontSize: '0.9rem', color: 'var(--muted)' }}>
             Page {pagination.page} of {pagination.pages}
           </span>
           <button 
@@ -290,7 +290,7 @@ export default function ActivityLog() {
         }
         .student-email {
           font-size: 0.75rem;
-          color: var(--border);
+          color: var(--muted);
           font-weight: 400;
           margin-left: 4px;
         }
@@ -299,14 +299,14 @@ export default function ActivityLog() {
         }
         .activity-msg {
           font-size: 0.75rem;
-          color: var(--border);
+          color: var(--muted);
         }
         .activity-timestamp {
           text-align: right;
           min-width: 100px;
         }
         .time { font-size: 0.8rem; font-weight: 500; }
-        .date { font-size: 0.7rem; color: var(--border); }
+        .date { font-size: 0.7rem; color: var(--muted); }
 
         @media (max-width: 768px) {
           .activity-header {

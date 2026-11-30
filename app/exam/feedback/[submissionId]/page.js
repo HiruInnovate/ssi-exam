@@ -86,7 +86,7 @@ export default function FeedbackPage({ params }) {
   return (
     <div className="container" style={{ maxWidth: '800px', marginTop: '3rem', paddingBottom: '3rem' }}>
       <h1 className="text-gradient text-center mb-2">We Value Your Feedback</h1>
-      <p className="text-center mb-8" style={{ color: 'var(--border)' }}>Please take a moment to rate your experience before viewing your results.</p>
+      <p className="text-center mb-8" style={{ color: 'var(--muted)' }}>Please take a moment to rate your experience before viewing your results.</p>
 
       {error && <div className="mb-4 p-3" style={{ background: 'rgba(239, 68, 68, 0.1)', color: 'var(--danger)', borderRadius: 'var(--radius-sm)' }}>{error}</div>}
 

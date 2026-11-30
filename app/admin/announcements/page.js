@@ -7,6 +7,7 @@ import { useModal } from '@/lib/contexts/ModalContext';
 export default function AnnouncementsPage() {
   const [announcements, setAnnouncements] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [busyId, setBusyId] = useState(null); // row whose action is in flight
   const [error, setError] = useState('');
   const [isAdding, setIsAdding] = useState(false);
   const [editingAnnouncement, setEditingAnnouncement] = useState(null);
@@ -35,6 +36,7 @@ export default function AnnouncementsPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setBusyId('form');
     try {
       const isEdit = !!editingAnnouncement;
       const url = isEdit ? `/api/admin/announcements/${editingAnnouncement._id}` : '/api/admin/announcements';
@@ -56,6 +58,8 @@ export default function AnnouncementsPage() {
       fetchAnnouncements();
     } catch (err) {
       showAlert('Error', err.message, 'DANGER');
+    } finally {
+      setBusyId(null);
     }
   };
 
@@ -67,6 +71,7 @@ export default function AnnouncementsPage() {
     );
     if (!confirmed) return;
 
+    setBusyId(id);
     try {
       const res = await fetch(`/api/admin/announcements/${id}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Failed to delete announcement');
@@ -74,6 +79,8 @@ export default function AnnouncementsPage() {
       showAlert('Success', 'Announcement has been removed successfully.', 'SUCCESS');
     } catch (err) {
       showAlert('Error', err.message, 'DANGER');
+    } finally {
+      setBusyId(null);
     }
   };
 
@@ -84,6 +91,7 @@ export default function AnnouncementsPage() {
   };
   
   const toggleStatus = async (announcement) => {
+    setBusyId(announcement._id);
     try {
       const updatedData = { ...announcement, isActive: !announcement.isActive };
       const res = await fetch(`/api/admin/announcements/${announcement._id}`, {
@@ -95,6 +103,8 @@ export default function AnnouncementsPage() {
       setAnnouncements(announcements.map(a => a._id === announcement._id ? updatedData : a));
     } catch (err) {
       showAlert('Error', err.message, 'DANGER');
+    } finally {
+      setBusyId(null);
     }
   };
 
@@ -105,7 +115,7 @@ export default function AnnouncementsPage() {
       <div className="admin-header">
         <div>
           <h1 className="text-gradient">Announcements</h1>
-          <p className="hidden-mobile" style={{ color: 'var(--border)' }}>Manage global notifications visible to students.</p>
+          <p className="hidden-mobile" style={{ color: 'var(--muted)' }}>Manage global notifications visible to students.</p>
         </div>
         {!isAdding && (
           <button onClick={() => { setIsAdding(true); setEditingAnnouncement(null); setFormData({ title: '', message: '', isActive: true }); }} className="btn btn-primary" style={{ whiteSpace: 'nowrap' }}>
@@ -152,7 +162,7 @@ export default function AnnouncementsPage() {
               <label htmlFor="isActive" style={{ cursor: 'pointer', userSelect: 'none' }}>Active (Visible to Students)</label>
             </div>
             <div className="flex gap-4 mt-4">
-              <button type="submit" className="btn btn-primary">Save Announcement</button>
+              <button type="submit" className="btn btn-primary" disabled={busyId === 'form'}>{busyId === 'form' ? 'Saving...' : 'Save Announcement'}</button>
               <button type="button" onClick={() => { setIsAdding(false); setEditingAnnouncement(null); setFormData({ title: '', message: '', isActive: true }); }} className="btn btn-secondary">Cancel</button>
             </div>
           </form>
@@ -171,7 +181,7 @@ export default function AnnouncementsPage() {
           <tbody>
             {announcements.length === 0 ? (
               <tr>
-                <td colSpan="3" style={{ padding: '2rem', textAlign: 'center', color: 'var(--border)' }}>
+                <td colSpan="3" style={{ padding: '2rem', textAlign: 'center', color: 'var(--muted)' }}>
                   No announcements found. Add one to notify students.
                 </td>
               </tr>
@@ -188,6 +198,7 @@ export default function AnnouncementsPage() {
                   <td style={{ padding: '1rem' }}>
                     <button 
                       onClick={() => toggleStatus(announcement)}
+                      disabled={busyId === announcement._id}
                       style={{ 
                         display: 'flex', alignItems: 'center', gap: '0.4rem', 
                         background: 'transparent', border: 'none', cursor: 'pointer',
@@ -210,6 +221,7 @@ export default function AnnouncementsPage() {
                       </button>
                       <button 
                         onClick={() => handleDelete(announcement._id)}
+                        disabled={busyId === announcement._id}
                         className="btn btn-danger" 
                         style={{ padding: '0.4rem', background: 'rgba(239, 68, 68, 0.1)', color: 'var(--danger)', border: '1px solid rgba(239, 68, 68, 0.2)' }}
                       >

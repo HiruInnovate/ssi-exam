@@ -196,7 +196,7 @@ export default function BulkMailPage() {
             <Users size={24} />
           </div>
           <div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--border)', textTransform: 'uppercase', fontWeight: 'bold', letterSpacing: '1px' }}>Audience</div>
+            <div style={{ fontSize: '0.75rem', color: 'var(--muted)', textTransform: 'uppercase', fontWeight: 'bold', letterSpacing: '1px' }}>Audience</div>
             <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: 'white', lineHeight: 1 }}>
               {selectedStudentIds.length} <span style={{ fontSize: '0.875rem', fontWeight: 'normal', opacity: 0.5 }}>Selected</span>
             </div>
@@ -217,14 +217,14 @@ export default function BulkMailPage() {
               <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.2rem', color: 'white', margin: 0 }}>
                 <Search size={20} color="var(--primary)" /> Targeting & Filters
               </h3>
-              <div style={{ color: 'var(--border)' }}>
+              <div style={{ color: 'var(--muted)' }}>
                 {isFiltersOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
               </div>
             </div>
             
             <div style={{ display: isFiltersOpen ? 'block' : 'none' }}>
               <div style={{ marginBottom: '1.5rem' }}>
-              <label style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--border)', marginBottom: '0.75rem', display: 'block' }}>Filter by Curriculum</label>
+              <label style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--muted)', marginBottom: '0.75rem', display: 'block' }}>Filter by Curriculum</label>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                 {['C', 'Java', 'Python'].map(filter => {
                   const isActive = selectedFilters.includes(filter);
@@ -319,7 +319,7 @@ export default function BulkMailPage() {
                 <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.25rem', fontWeight: 'bold', color: 'white', marginBottom: '0.25rem' }}>
                   <Bot size={24} color="#a855f7" /> Co-Pilot Assistant
                 </h3>
-                <p style={{ fontSize: '0.75rem', color: 'var(--border)', letterSpacing: '1px' }}>Powered by ChatGPT-3.5</p>
+                <p style={{ fontSize: '0.75rem', color: 'var(--muted)', letterSpacing: '1px' }}>Powered by ChatGPT-3.5</p>
               </div>
               <div style={{ background: 'rgba(168, 85, 247, 0.1)', color: '#a855f7', fontSize: '0.65rem', textTransform: 'uppercase', fontWeight: 'bold', padding: '0.25rem 0.5rem', borderRadius: '0.25rem', border: '1px solid rgba(168, 85, 247, 0.2)', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                 <Sparkles size={12} /> Magic Draft
@@ -364,7 +364,7 @@ export default function BulkMailPage() {
                   </div>
                   <div>
                     <h3 style={{ fontSize: '1.125rem', fontWeight: 'bold', color: 'white', lineHeight: 1.2 }}>Transmission Deck</h3>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--border)', letterSpacing: '1px' }}>Review & Dispatch</div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--muted)', letterSpacing: '1px' }}>Review & Dispatch</div>
                   </div>
                 </div>
                 
@@ -387,7 +387,7 @@ export default function BulkMailPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
               
               <div>
-                <label style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--border)', marginBottom: '0.5rem', display: 'block', fontWeight: 'bold' }}>Subject Line</label>
+                <label style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--muted)', marginBottom: '0.5rem', display: 'block', fontWeight: 'bold' }}>Subject Line</label>
                 <input
                   type="text"
                   value={emailSubject}
@@ -401,7 +401,7 @@ export default function BulkMailPage() {
 
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                   <label style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--border)', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                   <label style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--muted)', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       Message Content
                       <AlertCircle size={14} color="#60a5fa" title="Use {{name}} in your HTML to instantly inject each student's name securely during dispatch." style={{ cursor: 'help' }} />
                    </label>

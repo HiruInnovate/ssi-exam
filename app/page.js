@@ -36,7 +36,6 @@ export default function LandingPage() {
       router.push(data.redirect);
     } catch (err) {
       setError(err.message);
-    } finally {
       setLoading(false);
     }
   };

@@ -86,7 +86,7 @@ export default function AdminSettingsPage() {
       <div className="admin-header pb-6" style={{ borderBottom: '1px solid rgba(255,255,255,0.05)', marginBottom: '2rem' }}>
         <div>
           <h1 className="text-gradient">Platform Settings</h1>
-          <p style={{ color: 'var(--border)' }}>Configure global MongoDB preferences for dynamic credential injection.</p>
+          <p style={{ color: 'var(--muted)' }}>Configure global MongoDB preferences for dynamic credential injection.</p>
         </div>
       </div>
 
@@ -99,18 +99,18 @@ export default function AdminSettingsPage() {
           </h3>
           
           <div style={{ marginBottom: '1.5rem' }}>
-             <label style={{ display: 'block', fontSize: '0.875rem', color: 'var(--border)', marginBottom: '0.5rem', fontWeight: 'bold' }}>Admin Identity Email</label>
+             <label style={{ display: 'block', fontSize: '0.875rem', color: 'var(--muted)', marginBottom: '0.5rem', fontWeight: 'bold' }}>Admin Identity Email</label>
              <input 
                type="email" 
                value="admin@studysmart.com" 
                disabled 
                style={{ width: '100%', padding: '0.75rem 1rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '0.5rem', color: 'rgba(255,255,255,0.5)', cursor: 'not-allowed' }}
              />
-             <p style={{ fontSize: '0.75rem', color: 'var(--border)', marginTop: '0.5rem' }}>The primary login identifier is hardcoded for core system stability.</p>
+             <p style={{ fontSize: '0.75rem', color: 'var(--muted)', marginTop: '0.5rem' }}>The primary login identifier is hardcoded for core system stability.</p>
           </div>
 
           <div>
-             <label style={{ display: 'block', fontSize: '0.875rem', color: 'var(--border)', marginBottom: '0.5rem', fontWeight: 'bold' }}>Change Password</label>
+             <label style={{ display: 'block', fontSize: '0.875rem', color: 'var(--muted)', marginBottom: '0.5rem', fontWeight: 'bold' }}>Change Password</label>
              <div style={{ position: 'relative' }}>
                 <input 
                   type={showAdminPass ? "text" : "password"} 
@@ -122,12 +122,12 @@ export default function AdminSettingsPage() {
                 <button 
                    type="button"
                    onClick={() => setShowAdminPass(!showAdminPass)}
-                   style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'var(--border)', cursor: 'pointer' }}
+                   style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'var(--muted)', cursor: 'pointer' }}
                 >
                    {showAdminPass ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
              </div>
-             <p style={{ fontSize: '0.75rem', color: 'var(--border)', marginTop: '0.5rem' }}>Leave blank to keep your current password.</p>
+             <p style={{ fontSize: '0.75rem', color: 'var(--muted)', marginTop: '0.5rem' }}>Leave blank to keep your current password.</p>
           </div>
         </div>
 
@@ -139,7 +139,7 @@ export default function AdminSettingsPage() {
           
           <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
              <div>
-                <label style={{ display: 'block', fontSize: '0.875rem', color: 'var(--border)', marginBottom: '0.5rem', fontWeight: 'bold' }}>SMTP Host</label>
+                <label style={{ display: 'block', fontSize: '0.875rem', color: 'var(--muted)', marginBottom: '0.5rem', fontWeight: 'bold' }}>SMTP Host</label>
                 <input 
                   type="text" 
                   value={smtp.host} 
@@ -148,7 +148,7 @@ export default function AdminSettingsPage() {
                 />
              </div>
              <div>
-                <label style={{ display: 'block', fontSize: '0.875rem', color: 'var(--border)', marginBottom: '0.5rem', fontWeight: 'bold' }}>Port</label>
+                <label style={{ display: 'block', fontSize: '0.875rem', color: 'var(--muted)', marginBottom: '0.5rem', fontWeight: 'bold' }}>Port</label>
                 <input 
                   type="number" 
                   value={smtp.port} 
@@ -159,7 +159,7 @@ export default function AdminSettingsPage() {
           </div>
 
           <div style={{ marginBottom: '1rem' }}>
-             <label style={{ display: 'block', fontSize: '0.875rem', color: 'var(--border)', marginBottom: '0.5rem', fontWeight: 'bold' }}>Sent From Email (Sender Identity)</label>
+             <label style={{ display: 'block', fontSize: '0.875rem', color: 'var(--muted)', marginBottom: '0.5rem', fontWeight: 'bold' }}>Sent From Email (Sender Identity)</label>
              <input 
                type="email" 
                value={smtp.from} 
@@ -170,7 +170,7 @@ export default function AdminSettingsPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
              <div>
-                <label style={{ display: 'block', fontSize: '0.875rem', color: 'var(--border)', marginBottom: '0.5rem', fontWeight: 'bold' }}>SMTP User</label>
+                <label style={{ display: 'block', fontSize: '0.875rem', color: 'var(--muted)', marginBottom: '0.5rem', fontWeight: 'bold' }}>SMTP User</label>
                 <input 
                   type="text" 
                   value={smtp.user} 
@@ -179,7 +179,7 @@ export default function AdminSettingsPage() {
                 />
              </div>
              <div>
-                <label style={{ display: 'block', fontSize: '0.875rem', color: 'var(--border)', marginBottom: '0.5rem', fontWeight: 'bold' }}>SMTP Password</label>
+                <label style={{ display: 'block', fontSize: '0.875rem', color: 'var(--muted)', marginBottom: '0.5rem', fontWeight: 'bold' }}>SMTP Password</label>
                 <div style={{ position: 'relative' }}>
                    <input 
                      type={showSmtpPass ? "text" : "password"} 
@@ -190,7 +190,7 @@ export default function AdminSettingsPage() {
                    <button 
                       type="button"
                       onClick={() => setShowSmtpPass(!showSmtpPass)}
-                      style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'var(--border)', cursor: 'pointer' }}
+                      style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'var(--muted)', cursor: 'pointer' }}
                    >
                       {showSmtpPass ? <EyeOff size={18} /> : <Eye size={18} />}
                    </button>

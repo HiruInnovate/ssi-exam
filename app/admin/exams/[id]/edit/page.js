@@ -147,7 +147,6 @@ export default function EditExamPage({ params }) {
       router.refresh();
     } catch (err) {
       setError(err.message);
-    } finally {
       setSaving(false);
     }
   };
@@ -209,12 +208,12 @@ export default function EditExamPage({ params }) {
             <div style={{ flex: 1 }}>
               <label style={{ display: 'block', marginBottom: '0.5rem' }}>Max Attempts per Student</label>
               <input type="number" required min="1" value={formData.maxAttempts || 3} onChange={e => setFormData({...formData, maxAttempts: parseInt(e.target.value) || 1})} />
-              <p style={{ fontSize: '0.8rem', color: 'var(--border)', marginTop: '0.25rem' }}>Set how many times a student can attempt this specific exam.</p>
+              <p style={{ fontSize: '0.8rem', color: 'var(--muted)', marginTop: '0.25rem' }}>Set how many times a student can attempt this specific exam.</p>
             </div>
             <div style={{ flex: 1 }}>
               <label style={{ display: 'block', marginBottom: '0.5rem' }}>Passing Threshold (%)</label>
               <input type="number" required min="1" max="100" value={formData.passingPercentage || 50} onChange={e => setFormData({...formData, passingPercentage: parseFloat(e.target.value) || 50})} />
-              <p style={{ fontSize: '0.8rem', color: 'var(--border)', marginTop: '0.25rem' }}>Minimum percentage score required to log a 'pass' and generate a certificate.</p>
+              <p style={{ fontSize: '0.8rem', color: 'var(--muted)', marginTop: '0.25rem' }}>Minimum percentage score required to log a 'pass' and generate a certificate.</p>
             </div>
           </div>
 

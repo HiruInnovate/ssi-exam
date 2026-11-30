@@ -68,7 +68,7 @@ export default function Modal() {
           width: 100%;
           max-width: 500px;
           padding: 2rem;
-          background: rgba(18, 18, 20, 0.95);
+          background: #141a3a;
           border: 1px solid var(--border);
           position: relative;
         }
@@ -80,7 +80,7 @@ export default function Modal() {
         }
 
         .modal-content {
-          color: var(--border);
+          color: var(--muted);
           line-height: 1.6;
           font-size: 1.05rem;
         }
@@ -88,7 +88,7 @@ export default function Modal() {
         .close-btn {
           background: none;
           border: none;
-          color: var(--border);
+          color: var(--muted);
           cursor: pointer;
           padding: 0.2rem;
         }

@@ -218,7 +218,7 @@ export default function ExamStartPage({ params }) {
             letter-spacing: 0.05em;
           }
           .restriction-text {
-            color: var(--border);
+            color: var(--muted);
             line-height: 1.6;
             margin-bottom: 2rem;
             font-size: 1.1rem;

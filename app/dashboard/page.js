@@ -18,18 +18,17 @@ export default async function StudentDashboardOverview() {
      return <div>No courses enrolled. Contact Administrator.</div>;
   }
 
-  // Find exams that match student batches
-  const availableExams = await db.collection('exams').find({
-    batch: { $in: student.batch }
-  }).toArray();
-
-  // Fetch active announcements
-  const announcements = await db.collection('announcements').find({ isActive: true }).sort({ _id: -1 }).toArray();
-
-  // Fetch student's submissions to count attempts
-  const submissions = await db.collection('submissions').find({
-    studentId: new ObjectId(auth.user.id)
-  }).toArray();
+  // Exams for the student's batches, active announcements and the student's
+  // submissions are independent queries: run them in parallel.
+  const [availableExams, announcements, submissions] = await Promise.all([
+    db.collection('exams').find({
+      batch: { $in: student.batch }
+    }).toArray(),
+    db.collection('announcements').find({ isActive: true }).sort({ _id: -1 }).toArray(),
+    db.collection('submissions').find({
+      studentId: new ObjectId(auth.user.id)
+    }).toArray(),
+  ]);
 
   return (
     <div>
@@ -48,7 +47,7 @@ export default async function StudentDashboardOverview() {
       )}
 
       <h1 className="text-gradient">Welcome, {student.name}</h1>
-      <p style={{ color: 'var(--border)', marginBottom: '2rem' }}>Ready to take your exams and get certified?</p>
+      <p style={{ color: 'var(--muted)', marginBottom: '2rem' }}>Ready to take your exams and get certified?</p>
       
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '1rem' }}>
         <h2 style={{ margin: 0 }}>Available Exams</h2>
@@ -58,7 +57,7 @@ export default async function StudentDashboardOverview() {
       </div>
       
       {availableExams.length === 0 ? (
-        <div className="glass-panel" style={{ padding: '2rem', textAlign: 'center', color: 'var(--border)' }}>
+        <div className="glass-panel" style={{ padding: '2rem', textAlign: 'center', color: 'var(--muted)' }}>
           No exams currently assigned to your enrolled courses.
         </div>
       ) : (
@@ -84,7 +83,7 @@ export default async function StudentDashboardOverview() {
                    <span style={{ fontSize: '0.8rem', background: 'rgba(255, 255, 255, 0.1)', padding: '0.2rem 0.5rem', borderRadius: '4px' }}>{exam.duration} mins</span>
                 </div>
                 
-                <p style={{ fontSize: '0.9rem', color: 'var(--border)', marginBottom: '1.5rem', flex: 1 }}>
+                <p style={{ fontSize: '0.9rem', color: 'var(--muted)', marginBottom: '1.5rem', flex: 1 }}>
                   {passedSubmission ? (
                      <strong style={{ color: 'var(--success)' }}>Status: Course Completed & Passed!</strong>
                   ) : (

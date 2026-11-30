@@ -118,7 +118,6 @@ export default function NewStudentPage() {
       router.refresh();
     } catch (err) {
       setError(err.message);
-    } finally {
       setLoading(false);
     }
   };
@@ -126,7 +125,7 @@ export default function NewStudentPage() {
   return (
     <div className="container" style={{ maxWidth: '800px' }}>
       <h1 className="text-gradient">Add New Students</h1>
-      <p style={{ color: 'var(--border)', marginBottom: '2rem' }}>Enroll new students either individually or via bulk upload.</p>
+      <p style={{ color: 'var(--muted)', marginBottom: '2rem' }}>Enroll new students either individually or via bulk upload.</p>
 
       <div style={{ display: 'flex', gap: '1rem', marginBottom: '2rem', borderBottom: '1px solid var(--border)' }}>
         <button 
@@ -225,7 +224,7 @@ export default function NewStudentPage() {
            <>
             <div style={{ background: 'rgba(59, 130, 246, 0.1)', padding: '1rem', borderRadius: 'var(--radius)', border: '1px solid var(--primary)' }}>
                <h4 style={{ color: 'var(--primary)', marginBottom: '0.5rem' }}>How it works</h4>
-               <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--border)' }}>
+               <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--muted)' }}>
                  1. Download the <a href="/student_template.csv" download style={{ color: '#fff', textDecoration: 'underline' }}>CSV Template</a>.<br/>
                  2. Fill it out with student information (Name, Email, Phone).<br/>
                  3. Select the courses below and upload your completed CSV.<br/>

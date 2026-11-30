@@ -15,6 +15,7 @@ export default function StudentsPage() {
   const [editingStudent, setEditingStudent] = useState(null);
   const [editFormData, setEditFormData] = useState({ name: '', email: '', phone: '', batch: { 'c-programming': false, java: false, python: false } });
   const [editLoading, setEditLoading] = useState(false);
+  const [busyId, setBusyId] = useState(null); // row whose action is in flight
 
   const fetchStudents = async () => {
     try {
@@ -93,12 +94,15 @@ export default function StudentsPage() {
     );
     if (!confirmed) return;
 
+    setBusyId(id);
     try {
       const res = await fetch(`/api/admin/students/${id}/reset-password`, { method: 'PUT' });
       if (!res.ok) throw new Error('Failed to reset password');
       showAlert('Success', 'Student password has been reset successfully.', 'SUCCESS');
     } catch (err) {
       showAlert('Error', err.message, 'DANGER');
+    } finally {
+      setBusyId(null);
     }
   };
 
@@ -110,6 +114,7 @@ export default function StudentsPage() {
     );
     if (!confirmed) return;
 
+    setBusyId(id);
     try {
       const res = await fetch(`/api/admin/students/${id}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Failed to delete student');
@@ -117,6 +122,8 @@ export default function StudentsPage() {
       showAlert('Success', 'Student has been removed successfully.', 'SUCCESS');
     } catch (err) {
       showAlert('Error', err.message, 'DANGER');
+    } finally {
+      setBusyId(null);
     }
   };
 
@@ -132,7 +139,7 @@ export default function StudentsPage() {
       <div className="admin-header">
         <div>
           <h1 className="text-gradient">Student Management</h1>
-          <p className="hidden-mobile" style={{ color: 'var(--border)' }}>Manage enrolled students and their exam attempts.</p>
+          <p className="hidden-mobile" style={{ color: 'var(--muted)' }}>Manage enrolled students and their exam attempts.</p>
         </div>
         <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
           <input 
@@ -162,7 +169,7 @@ export default function StudentsPage() {
           <tbody>
             {filteredStudents.length === 0 ? (
               <tr>
-                <td colSpan="4" style={{ padding: '2rem', textAlign: 'center', color: 'var(--border)' }}>
+                <td colSpan="4" style={{ padding: '2rem', textAlign: 'center', color: 'var(--muted)' }}>
                   No students found. Add a student to get started.
                 </td>
               </tr>
@@ -185,6 +192,7 @@ export default function StudentsPage() {
                     <div className="flex flex-col items-end gap-2">
                       <button 
                         onClick={() => handleResetPassword(student._id)}
+                        disabled={busyId === student._id}
                         className="btn btn-secondary" 
                         style={{ padding: '0.4rem 0.8rem', minWidth: '140px', fontSize: '0.8rem', background: 'rgba(234, 179, 8, 0.1)', color: '#eab308', border: '1px solid rgba(234, 179, 8, 0.2)' }}
                       >
@@ -201,6 +209,7 @@ export default function StudentsPage() {
                       </button>
                       <button 
                         onClick={() => handleDelete(student._id)}
+                        disabled={busyId === student._id}
                         className="btn btn-danger" 
                         style={{ padding: '0.4rem 0.8rem', minWidth: '140px', fontSize: '0.8rem', background: 'rgba(239, 68, 68, 0.1)', color: 'var(--danger)', border: '1px solid rgba(239, 68, 68, 0.2)' }}
                       >
